@@ -70,6 +70,7 @@ function LandingPage() {
 
   return (
     <div
+    id="main"
       data-color="black"
       onLoadStart={gsap.registerPlugin(ScrollTrigger)}
       className="main w-full relative"
@@ -78,7 +79,7 @@ function LandingPage() {
         <div className="containerDiv w-full sticky top-0 left-0">
           {/* Bottom Text */}
           <div className="btmText z-[4] absolute bottom-[3%] left-[5%] w-52">
-            <h1>
+            <h1 className="leading-tight">
               We build ideas. Software. Apps. Tools. For real people. Real
               lives.
             </h1>

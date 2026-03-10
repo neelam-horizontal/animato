@@ -40,7 +40,7 @@ function Description() {
   return (
     <div
       data-color="cyan"
-      className="Description section w-full h-[70vh] flex items-center justify-center"
+      className="Description section w-full h-[70vh] flex items-center justify-center md:pb-36"
     >
       <div className="text w-[70%] flex flex-col items-center justify-center">
         <h3 className="textPara text-teal-800 text-3xl font-light text-center leading-[2.8rem]">

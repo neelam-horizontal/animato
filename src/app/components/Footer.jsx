@@ -54,7 +54,7 @@ function Footer() {
           <p>Contact</p>
         </div>
         <div className="subscribe text-4xl">
-          <h1 className="w-[30rem]">
+          <h1 className="w-[30rem] leading-tight">
             Join our mapping pst for the latest updates.
           </h1>
           <div className="subscribeForm flex flex-row gap-6 mt-7">

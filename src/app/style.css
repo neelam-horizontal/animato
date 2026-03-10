@@ -10,6 +10,12 @@
 *::selection {
     /* background-color: salmon; */
     background-color: var(--salmon);
+    color: var(--dark-salmon);
+}
+
+*::-moz-selection {
+    background-color: var(--salmon);
+    color: var(--dark-salmon);
 }
 
 @font-face {

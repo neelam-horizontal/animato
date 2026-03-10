@@ -17,22 +17,39 @@ export default function Home() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
-    const scrolledSection = gsap.utils.toArray(".section");
-    document.querySelectorAll(".section").forEach(function (e) {
+    const themedSections = gsap.utils.toArray("[data-color]");
+
+    const setTheme = (section) => {
+      if (section?.dataset?.color) {
+        document.body.setAttribute("theme", section.dataset.color);
+      }
+    };
+
+    // Ensure initial theme matches the first themed section.
+    setTheme(themedSections[0]);
+
+    const triggers = themedSections.map((section, index) =>
       ScrollTrigger.create({
-        trigger: e,
+        trigger: section,
         start: "top 50%",
         end: "bottom 50%",
         // markers: true,
         onEnter: function () {
-          document.body.setAttribute("theme", e.dataset.color);
+          setTheme(section);
         },
         onEnterBack: function () {
-          document.body.setAttribute("theme", e.dataset.color);
+          setTheme(section);
         },
-      });
-    });
-  });
+        onLeaveBack: function () {
+          setTheme(themedSections[index - 1]);
+        },
+      })
+    );
+
+    return () => {
+      triggers.forEach((trigger) => trigger.kill());
+    };
+  }, []);
 
   return (
     <>

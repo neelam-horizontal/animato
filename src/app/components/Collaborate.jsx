@@ -11,7 +11,7 @@ const Collaborate = () => {
     const config = {
       theme: "black",
       animate: true,
-      snap: true,
+      snap: false,
       start: gsap.utils.random(0, 100, 1),
       end: gsap.utils.random(900, 1000, 1),
       scroll: true,
@@ -147,7 +147,7 @@ const Collaborate = () => {
 
   return (
     <>
-      <section className="content team section fluid">
+      <section data-color="black" className="content team section fluid">
         <h2>
           <span aria-hidden="true">you can&nbsp;</span>
           <span className="sr-only">you can ship things.</span>
@@ -191,9 +191,7 @@ const Collaborate = () => {
       {/* top logo */}
       <a
         className="bear-link"
-        href="https://animato-shoe.netlify.app/"
-        target="_blank"
-        rel="noreferrer noopener"
+        href="#main"
       >
         <svg
           className="w-9"
