@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { gsap } from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
@@ -8,24 +8,40 @@ import animateStyles from "../../Animation.module.css";
 
 function LandingPage() {
   const videoRef = useRef(null);
+  // "loading": still frame, "playing": the video, "blocked": animated image
+  const [videoState, setVideoState] = useState("loading");
 
-  // Phones only autoplay muted videos, so make sure it is muted and start it
-  // here as well, in case the autoPlay attribute alone was not enough.
   useEffect(() => {
     const video = videoRef.current;
-    video.muted = true;
-
-    // Low Power Mode and data savers can still refuse. Then the first touch
-    // anywhere on the page starts the video.
+    let active = true;
     const gestures = ["touchend", "click"];
     const removeListeners = () =>
       gestures.forEach((name) => document.removeEventListener(name, play));
-    const play = () => video.play().then(removeListeners, () => {});
 
+    const play = () =>
+      video.play().then(
+        () => {
+          removeListeners();
+          if (active) setVideoState("playing");
+        },
+        (error) => {
+          // Phones refuse autoplay in Low Power Mode, even for muted video.
+          // Images are not restricted, so show the same clip as an animated
+          // image until a touch lets the real video start.
+          if (active && error.name === "NotAllowedError") {
+            setVideoState("blocked");
+          }
+        }
+      );
+
+    video.muted = true;
     gestures.forEach((name) => document.addEventListener(name, play));
     play();
 
-    return removeListeners;
+    return () => {
+      active = false;
+      removeListeners();
+    };
   }, []);
 
   useEffect(() => {
@@ -51,6 +67,12 @@ function LandingPage() {
         { "--clip": "2%", ease: "power2" },
         "animateOnScroll"
       )
+        .fromTo(
+          ".scrollHint",
+          { autoAlpha: 1 },
+          { autoAlpha: 0, ease: "none" },
+          "animateOnScroll"
+        )
         .fromTo(
           ".marqueeSlidesDiv",
           { scale: 3 },
@@ -78,12 +100,21 @@ function LandingPage() {
     >
       <div className="home w-full h-[200vh] relative">
         <div className="containerDiv w-full sticky top-0 left-0">
-          {/* Bottom Text */}
-          <div className="btmText z-[4] absolute bottom-[3%] left-[5%] w-60 rounded-md bg-black/60 px-4 py-3">
-            <h1 className="leading-tight">
-              We build ideas. Software. Apps. Tools. For real people. Real
-              lives.
-            </h1>
+          {/* Scroll hint, shown while the video is on screen */}
+          <div className="scrollHint pointer-events-none z-[4] absolute bottom-[calc(100vh-97svh)] right-1/2 translate-x-1/2 flex flex-col items-center gap-1 rounded-md bg-black/60 px-3 py-3 text-sm lg:text-base text-white">
+            <p>Scroll down</p>
+            <svg
+              className="w-5 h-5 animate-bounce motion-reduce:animate-none"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 4v16M5 13l7 7 7-7" />
+            </svg>
           </div>
           {/* Video Page */}
           <div
@@ -98,6 +129,19 @@ function LandingPage() {
               className="heroVideo absolute inset-0 w-full h-full object-cover"
               src={`/3D-Shoes.mp4`}
             />
+            {/* Covers the video, and the play button phones draw on it, until
+                the video is really playing */}
+            {videoState !== "playing" && (
+              <img
+                className="absolute inset-0 w-full h-full object-cover"
+                src={
+                  videoState === "blocked"
+                    ? "/3D-Shoes.webp"
+                    : "/3D-Shoes-poster.jpg"
+                }
+                alt=""
+              />
+            )}
           </div>
           {/* Text Page */}
           <div className="marqueeContainer w-full h-screen relative overflow-hidden">
