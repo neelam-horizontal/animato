@@ -1,0 +1,94 @@
+/* The fill is the button's own text color. The label turns into --btn-ink,
+   which defaults to the current page color (see style.css). */
+.btn {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 150ms var(--ease);
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 100%;
+  width: var(--fill-size, 150%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 500ms var(--ease);
+}
+
+.btn__mask {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  transition: color 250ms var(--ease);
+}
+
+.btn__roll {
+  display: block;
+  transition: transform 400ms var(--ease);
+}
+
+.btn__roll--next {
+  position: absolute;
+  inset: 0;
+  transform: translateY(100%);
+}
+
+.btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+/* Touch screens have no hover, so the effect would stick after a tap */
+@media (hover: hover) {
+  .btn:hover::before {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .btn:hover .btn__mask {
+    color: var(--btn-ink, var(--page));
+  }
+
+  .btn:hover .btn__roll {
+    transform: translateY(-100%);
+  }
+
+  .btn:hover .btn__roll--next {
+    transform: translateY(0);
+  }
+}
+
+.btn:focus-visible::before {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.btn:focus-visible .btn__mask {
+  color: var(--btn-ink, var(--page));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn::before,
+  .btn__roll {
+    transition: none;
+  }
+
+  .btn:hover .btn__roll {
+    transform: none;
+  }
+
+  .btn:hover .btn__roll--next {
+    transform: translateY(100%);
+  }
+}

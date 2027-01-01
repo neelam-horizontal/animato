@@ -2,6 +2,7 @@
 
 import React, { useEffect } from "react";
 import { gsap } from "gsap";
+import Button from "./Button";
 import ScrollTrigger from "gsap/ScrollTrigger";
 
 function Footer() {
@@ -17,7 +18,7 @@ function Footer() {
     tl.fromTo(
       ".logoName",
       {
-        y: 0,
+        yPercent: 0,
         opacity: 0,
       },
       {
@@ -28,7 +29,8 @@ function Footer() {
           // markers: true,
           scrub: 4,
         },
-        y: -125,
+        // Percent of the letter height, so it stays right when the window resizes
+        yPercent: -40,
         opacity: 1,
         rotate: 0,
         ease: "power4",
@@ -44,41 +46,39 @@ function Footer() {
   }, []);
 
   return (
-    <div className="Footer team section h-[44rem] w-full overflow-hidden">
-      <div className="topDiv flex flex-row justify-between px-[5rem] py-[4rem]">
-        <div className="contactpst text-2xl flex flex-col gap-5">
-          <p>Home</p>
-          <p>Solutions</p>
-          <p>About</p>
-          <p>Team</p>
+    <div className="Footer section w-full overflow-hidden">
+      <div className="topDiv grid grid-cols-2 lg:flex lg:flex-row justify-between gap-x-6 gap-y-12 px-6 lg:px-[5rem] py-[4rem]">
+        <div className="contactpst text-xl lg:text-2xl flex flex-col gap-5">
+          <a href="#main">Home</a>
+          <a href="#solutions">Solutions</a>
+          <a href="#about">About</a>
+          <a href="#team">Team</a>
           <p>Contact</p>
         </div>
-        <div className="subscribe text-4xl">
-          <h1 className="w-[30rem] leading-tight">
-            Join our mapping pst for the latest updates.
+        <div className="subscribe order-first col-span-2 lg:order-none text-2xl lg:text-4xl">
+          <h1 className="max-w-[30rem] leading-tight">
+            Join our mailing list for the latest updates.
           </h1>
-          <div className="subscribeForm flex flex-row gap-6 mt-7">
+          <div className="subscribeForm flex flex-col sm:flex-row gap-4 lg:gap-6 text-lg xl:text-2xl mt-7">
             <input
-              className="px-10 py-5 w-[25rem]"
-              type="text"
-              placeholder="Email Address"
+              className="px-6 py-4 w-full sm:w-64 xl:w-[22rem]"
+              type="email"
+              aria-label="Email address"
+              placeholder="Email address"
             />
-            <div className="px-10 py-5 w-fit bg-[#f5f19c] text-black border-[1px] border-[--dark-cyan]">
-              <div className="maskerBtn overflow-hidden">
-                <span className="inpne-block translate-y-1">Our Solutions</span>
-              </div>
-            </div>
+            <Button className="px-8 py-4 w-fit bg-[#f5f19c] text-black border-[1px] border-[#f5f19c] [--btn-ink:#f5f19c]">
+              Subscribe
+            </Button>
           </div>
         </div>
-        <div className="contactpst text-2xl flex flex-col gap-5">
-          <p>Insights</p>
+        <div className="contactpst text-xl lg:text-2xl flex flex-col gap-5">
+          <a href="#insights">Insights</a>
           <p>Newsroom</p>
           <p>Resources</p>
-          <p>Contact</p>
           <p>Careers</p>
         </div>
       </div>
-      <div className="LogoDiv mt-[8rem] flex flex-row text-[13rem] justify-center gap-3 relative -z-[10] -mb-[13rem]">
+      <div className="LogoDiv mt-[calc(0.6em+2rem)] lg:mt-[0.6em] flex flex-row text-[14vw] lg:text-[min(13rem,14vw)] justify-center gap-[0.06em] relative -z-[10] -mb-[1em]">
         <span className="logoName">A</span>
         <span className="logoName">N</span>
         <span className="logoName">I</span>
@@ -88,10 +88,10 @@ function Footer() {
         <span className="logoName">O</span>
       </div>
       <div className="bottom bg-black z-10 flex flex-col">
-        <hr className="w-[95%] ml-[6rem] -translate-x-[3rem]" />
-        <div className="bottomDiv flex flex-row justify-between px-[5rem] py-[4rem]">
+        <hr className="w-[95%] mx-auto" />
+        <div className="bottomDiv flex flex-col md:flex-row justify-between gap-6 px-6 lg:px-[5rem] py-10 lg:py-[4rem]">
           <div className="privacy flex flex-row gap-6">
-            <p>Privacy Popcy</p>
+            <p>Privacy Policy</p>
             <p>Terms of Use</p>
           </div>
           <div>Copyright © {currentYear} Animato Inc. All rights reserved.</div>

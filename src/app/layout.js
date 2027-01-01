@@ -13,7 +13,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className="dark">
       <link rel="icon" href="./favicon.png" />
-      <body className={inter.className}>{children}</body>
+      <body theme="black" className={inter.className}>{children}</body>
     </html>
   );
 }

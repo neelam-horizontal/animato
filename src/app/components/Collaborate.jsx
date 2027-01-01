@@ -9,7 +9,7 @@ import "./Collaborate.css";
 const Collaborate = () => {
   useEffect(() => {
     const config = {
-      theme: "black",
+      theme: "dark",
       animate: true,
       snap: false,
       start: gsap.utils.random(0, 100, 1),
@@ -59,7 +59,7 @@ const Collaborate = () => {
       gsap.registerPlugin(ScrollTrigger);
 
       // animate the items with GSAP if there's no CSS support
-      items = gsap.utils.toArray("ul li");
+      items = gsap.utils.toArray(".collab li");
 
       gsap.set(items, { opacity: (i) => (i !== 0 ? 0.2 : 1) });
 
@@ -147,7 +147,7 @@ const Collaborate = () => {
 
   return (
     <>
-      <section data-color="black" className="content team section fluid">
+      <section data-color="black" className="collab section fluid">
         <h2>
           <span aria-hidden="true">you can&nbsp;</span>
           <span className="sr-only">you can ship things.</span>
@@ -177,14 +177,14 @@ const Collaborate = () => {
           <li style={{ "--i": "21" }}>do it.</li>
         </ul>
       </section>
-      <section>
-        <h2 class="fluid mt-[5em]">Animato.</h2>
+      <section className="collab-end relative overflow-hidden">
+        <h2 className="mt-[5em] text-5xl lg:text-7xl">Animato.</h2>
         <Image
-          className="w-full h-full object-cover rounded-full absolute -z-10"
+          className="w-full h-full object-contain md:object-cover absolute inset-0 -z-10"
           src="/animato-gify2.gif"
           width={100}
           height={100}
-          alt="f6"
+          alt=""
         />
       </section>
 
@@ -192,6 +192,7 @@ const Collaborate = () => {
       <a
         className="bear-link"
         href="#main"
+        aria-label="Animato, back to top"
       >
         <svg
           className="w-9"
@@ -204,14 +205,14 @@ const Collaborate = () => {
             cy="320.191"
             r="133.191"
             stroke="currentColor"
-            stroke-width="20"
+            strokeWidth="20"
           ></circle>
           <circle
             cx="806.809"
             cy="320.191"
             r="133.191"
             stroke="currentColor"
-            stroke-width="20"
+            strokeWidth="20"
           ></circle>
           <circle
             cx="695.019"
@@ -237,8 +238,8 @@ const Collaborate = () => {
             fill="#FF1E1E"
           ></rect>
           <path
-            fill-rule="evenodd"
-            clip-rule="evenodd"
+            fillRule="evenodd"
+            clipRule="evenodd"
             d="M745.643 288.24C815.368 344.185 854.539 432.623 854.539 511.741H614.938V454.652C614.938 433.113 597.477 415.652 575.938 415.652H388.37C366.831 415.652 349.37 433.113 349.37 454.652V511.741L110.949 511.741C110.949 432.623 150.12 344.185 219.845 288.24C289.57 232.295 384.138 200.865 482.744 200.865C581.35 200.865 675.918 232.295 745.643 288.24Z"
             fill="currentColor"
           ></path>

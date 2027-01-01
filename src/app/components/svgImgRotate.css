@@ -1,7 +1,6 @@
 #svgImgRotate {
     width: 139.5px;
     height: 139.5px;
-    background: url('/ScrollUp.svg');
 }
 
 @keyframes rotating {

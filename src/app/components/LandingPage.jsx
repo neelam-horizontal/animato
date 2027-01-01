@@ -8,77 +8,57 @@ import animateStyles from "../../Animation.module.css";
 
 function LandingPage() {
   useEffect(() => {
-    const videoSection = gsap.utils.toArray(".videoDiv");
-    const marqueeSlideSection = gsap.utils.toArray(".marqueeSlidesDiv");
+    gsap.registerPlugin(ScrollTrigger);
 
-    // increase scale on scroll down
-    gsap.set(".marqueeSlidesDiv", { scale: 3 });
-
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: ".home",
-        screenX: 10,
-        start: "top top",
-        end: "bottom bottom",
-        // markers: true,
-        scrub: 2,
-      },
-    });
-
-    // Video animation
-    tl.to(
-      videoSection,
-      {
-        "--clip": "2%",
-        ease: "power2",
-      },
-      "animateOnScroll"
-    )
-      .to(
-        marqueeSlideSection,
-        {
-          scale: 1,
-          ease: "power2",
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: ".home",
+          start: "top top",
+          end: "bottom bottom",
+          // markers: true,
+          scrub: 2,
         },
+      });
+
+      // Every start value is explicit. Otherwise GSAP reads the current one,
+      // which is already "closed" when the page is reloaded part way down, and
+      // the video never comes back at the top.
+      tl.fromTo(
+        ".videoDiv",
+        { "--clip": "100%" },
+        { "--clip": "2%", ease: "power2" },
         "animateOnScroll"
       )
-      .to(
-        ".lft",
-        {
-          xPercent: -10,
-          stagger: 0.03,
-        },
-        "animateSlides"
-      )
-      .to(
-        ".rgt",
-        {
-          xPercent: 10,
-          stagger: 0.03,
-        },
-        "animateSlides"
-      )
-      .to(
-        videoSection,
-        {
-          "--clip": "0%",
-          ease: "power2",
-        },
-        "animateSlides"
-      );
+        .fromTo(
+          ".marqueeSlidesDiv",
+          { scale: 3 },
+          { scale: 1, ease: "power2" },
+          "animateOnScroll"
+        )
+        .to(".lft", { xPercent: -10, stagger: 0.03 }, "animateSlides")
+        .to(".rgt", { xPercent: 10, stagger: 0.03 }, "animateSlides")
+        .fromTo(
+          ".videoDiv",
+          { "--clip": "2%" },
+          { "--clip": "0%", ease: "power2", immediateRender: false },
+          "animateSlides"
+        );
+    });
+
+    return () => ctx.revert();
   }, []);
 
   return (
     <div
     id="main"
       data-color="black"
-      onLoadStart={gsap.registerPlugin(ScrollTrigger)}
       className="main w-full relative"
     >
       <div className="home w-full h-[200vh] relative">
         <div className="containerDiv w-full sticky top-0 left-0">
           {/* Bottom Text */}
-          <div className="btmText z-[4] absolute bottom-[3%] left-[5%] w-52">
+          <div className="btmText z-[4] absolute bottom-[3%] left-[5%] w-60 rounded-md bg-black/60 px-4 py-3">
             <h1 className="leading-tight">
               We build ideas. Software. Apps. Tools. For real people. Real
               lives.
@@ -92,15 +72,16 @@ function LandingPage() {
               autoPlay
               loop
               muted
-              className="absolute w-full top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 overflow-hidden"
+              playsInline
+              className="absolute inset-0 w-full h-full object-cover"
               src={`/3D-Shoes.mp4`}
             />
           </div>
           {/* Text Page */}
           <div className="marqueeContainer w-full h-screen relative overflow-hidden">
-            <div className="heading z-[4] absolute top-[10%] bg-[#64748bbf] rounded-md left-1/2 -translate-x-1/2 w-60 text-center">
+            <div className="heading z-[4] absolute top-[10%] bg-black/60 rounded-md left-1/2 -translate-x-1/2 w-72 px-4 py-3 text-center">
               <h1 className="text-xl font-regular">
-                Crafting a new paradigm of footwear, one that is
+                We build software, apps and tools that stay
               </h1>
             </div>
             <div className="marqueeSlidesDiv absolute scale-[0.3] top-[50%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%]">
