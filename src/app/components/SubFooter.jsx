@@ -2,6 +2,7 @@
 
 import React, { useEffect } from "react";
 import { gsap } from "gsap";
+import Button from "./Button";
 import "./svgImgRotate.css";
 
 function SubFooter() {
@@ -20,10 +21,10 @@ function SubFooter() {
         duration: 0.5,
         x: gsap.utils.mapRange(
           0,
-          window.innerWidth - 500,
+          window.innerWidth,
           80,
           -80,
-          e.clientX - 500
+          e.clientX
         ),
         ease: "power2",
       });
@@ -35,23 +36,35 @@ function SubFooter() {
   }, []);
 
   return (
-    <div className="SubFooter h-[20rem] content-center text-black bg-[#f5f19c] w-full">
-      <div className="topDiv flex flex-row justify-between pl-[7rem] pr-[15rem] py-[7rem] overflow-hidden">
+    <div className="SubFooter text-black bg-[#f5f19c] w-full">
+      <div className="topDiv flex flex-col md:flex-row items-center justify-between gap-12 px-6 lg:pl-[7rem] lg:pr-[10rem] py-[5.5rem] overflow-hidden">
         <div className="subscribe text-5xl">
-          <h2
-            className="fluid h-[4rem] mt-[4px] !text-5xl w-[70rem]"
-            style={{ textShadow: "-2px 2px 5px #f6dddd" }}
-          >
-            Join Animato Today.
+          <h2 className="text-4xl lg:text-5xl font-medium">
+            Join Animato Today
           </h2>
         </div>
-        <div className="movingIcon -mt-11 relative">
-          <div id="svgImgRotate" className="rotating absolute"></div>
-          <div
-            className="border border-black w-[7.5rem] h-[7.5rem] absolute ml-[9px] mt-[9px] px-[2.78rem] py-[2.57rem] rounded-[100vw] border-solid cursor-pointer"
+        <div className="movingIcon relative shrink-0 w-[139.5px] h-[139.5px]">
+          <div id="svgImgRotate" className="rotating absolute">
+            <svg viewBox="0 0 140 140" aria-hidden="true">
+              <path
+                id="badgeCircle"
+                d="M70 70m-62 0a62 62 0 1 1 124 0a62 62 0 1 1 -124 0"
+                fill="none"
+              />
+              <text fontSize="9" fill="currentColor">
+                <textPath href="#badgeCircle" textLength="386">
+                  Back to the top • Back to the top • Back to the top • Back to the top •{" "}
+                </textPath>
+              </text>
+            </svg>
+          </div>
+          <Button
+            aria-label="Back to top"
+            className="left-0 top-0 border border-black [--btn-ink:#f5f19c] [--fill-size:230%] w-[7.5rem] h-[7.5rem] absolute ml-[9px] mt-[9px] px-[2.78rem] py-[2.57rem] rounded-[100vw] border-solid cursor-pointer"
             onClick={goToTop}
           >
             <svg
+              className="block"
               width="100%"
               height="100%"
               viewBox="0 0 32 38"
@@ -60,21 +73,21 @@ function SubFooter() {
             >
               <path
                 d="M16 0.703124C16 9.53968 8.83656 16.7031 0 16.7031"
-                stroke="black"
-                stroke-width="2"
+                stroke="currentColor"
+                strokeWidth="2"
               ></path>
               <path
                 d="M16 0.703124C16 9.53968 23.1634 16.7031 32 16.7031"
-                stroke="black"
-                stroke-width="2"
+                stroke="currentColor"
+                strokeWidth="2"
               ></path>
               <path
                 d="M16 0.703125L16 37.2746"
-                stroke="black"
-                stroke-width="2"
+                stroke="currentColor"
+                strokeWidth="2"
               ></path>
             </svg>
-          </div>
+          </Button>
         </div>
       </div>
     </div>

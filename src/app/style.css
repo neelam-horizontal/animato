@@ -38,6 +38,7 @@ body {
 }
 
 body[theme="black"] {
+    --page: black;
     background-color: black;
 }
 
@@ -46,6 +47,7 @@ body[theme="black"] .section {
 }
 
 body[theme="cyan"] {
+    --page: var(--cyan);
     background-color: var(--cyan);
 }
 
@@ -54,6 +56,7 @@ body[theme="cyan"] .section {
 }
 
 body[theme="salmon"] {
+    --page: salmon;
     background-color: salmon;
 }
 
@@ -62,9 +65,16 @@ body[theme="salmon"] .section {
 }
 
 body[theme="white"] {
+    --page: white;
     background-color: white;
 }
 
 body[theme="white"] .section {
     color: black;
+}
+
+/* Hide the play button iOS draws over the video when it blocks autoplay */
+.heroVideo::-webkit-media-controls-start-playback-button {
+    display: none !important;
+    -webkit-appearance: none;
 }

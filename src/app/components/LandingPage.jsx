@@ -1,106 +1,153 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { gsap } from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import animateStyles from "../../Animation.module.css";
 
 function LandingPage() {
+  const videoRef = useRef(null);
+  // "loading": still frame, "playing": the video, "blocked": animated image
+  const [videoState, setVideoState] = useState("loading");
+
   useEffect(() => {
-    const videoSection = gsap.utils.toArray(".videoDiv");
-    const marqueeSlideSection = gsap.utils.toArray(".marqueeSlidesDiv");
+    const video = videoRef.current;
+    let active = true;
+    const gestures = ["touchend", "click"];
+    const removeListeners = () =>
+      gestures.forEach((name) => document.removeEventListener(name, play));
 
-    // increase scale on scroll down
-    gsap.set(".marqueeSlidesDiv", { scale: 3 });
-
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: ".home",
-        screenX: 10,
-        start: "top top",
-        end: "bottom bottom",
-        // markers: true,
-        scrub: 2,
-      },
-    });
-
-    // Video animation
-    tl.to(
-      videoSection,
-      {
-        "--clip": "2%",
-        ease: "power2",
-      },
-      "animateOnScroll"
-    )
-      .to(
-        marqueeSlideSection,
-        {
-          scale: 1,
-          ease: "power2",
+    const play = () =>
+      video.play().then(
+        () => {
+          removeListeners();
+          if (active) setVideoState("playing");
         },
+        (error) => {
+          // Phones refuse autoplay in Low Power Mode, even for muted video.
+          // Images are not restricted, so show the same clip as an animated
+          // image until a touch lets the real video start.
+          if (active && error.name === "NotAllowedError") {
+            setVideoState("blocked");
+          }
+        }
+      );
+
+    video.muted = true;
+    gestures.forEach((name) => document.addEventListener(name, play));
+    play();
+
+    return () => {
+      active = false;
+      removeListeners();
+    };
+  }, []);
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: ".home",
+          start: "top top",
+          end: "bottom bottom",
+          // markers: true,
+          scrub: 2,
+        },
+      });
+
+      // Every start value is explicit. Otherwise GSAP reads the current one,
+      // which is already "closed" when the page is reloaded part way down, and
+      // the video never comes back at the top.
+      tl.fromTo(
+        ".videoDiv",
+        { "--clip": "100%" },
+        { "--clip": "2%", ease: "power2" },
         "animateOnScroll"
       )
-      .to(
-        ".lft",
-        {
-          xPercent: -10,
-          stagger: 0.03,
-        },
-        "animateSlides"
-      )
-      .to(
-        ".rgt",
-        {
-          xPercent: 10,
-          stagger: 0.03,
-        },
-        "animateSlides"
-      )
-      .to(
-        videoSection,
-        {
-          "--clip": "0%",
-          ease: "power2",
-        },
-        "animateSlides"
-      );
+        .fromTo(
+          ".scrollHint",
+          { autoAlpha: 1 },
+          { autoAlpha: 0, ease: "none" },
+          "animateOnScroll"
+        )
+        .fromTo(
+          ".marqueeSlidesDiv",
+          { scale: 3 },
+          { scale: 1, ease: "power2" },
+          "animateOnScroll"
+        )
+        .to(".lft", { xPercent: -10, stagger: 0.03 }, "animateSlides")
+        .to(".rgt", { xPercent: 10, stagger: 0.03 }, "animateSlides")
+        .fromTo(
+          ".videoDiv",
+          { "--clip": "2%" },
+          { "--clip": "0%", ease: "power2", immediateRender: false },
+          "animateSlides"
+        );
+    });
+
+    return () => ctx.revert();
   }, []);
 
   return (
     <div
     id="main"
       data-color="black"
-      onLoadStart={gsap.registerPlugin(ScrollTrigger)}
       className="main w-full relative"
     >
       <div className="home w-full h-[200vh] relative">
         <div className="containerDiv w-full sticky top-0 left-0">
-          {/* Bottom Text */}
-          <div className="btmText z-[4] absolute bottom-[3%] left-[5%] w-52">
-            <h1 className="leading-tight">
-              We build ideas. Software. Apps. Tools. For real people. Real
-              lives.
-            </h1>
+          {/* Scroll hint, shown while the video is on screen */}
+          <div className="scrollHint pointer-events-none z-[4] absolute bottom-[calc(100vh-97svh)] right-1/2 translate-x-1/2 flex flex-col items-center gap-1 rounded-md bg-black/60 px-3 py-3 text-sm lg:text-base text-white">
+            <p>Scroll down</p>
+            <svg
+              className="w-5 h-5 animate-bounce motion-reduce:animate-none"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 4v16M5 13l7 7 7-7" />
+            </svg>
           </div>
           {/* Video Page */}
           <div
             className={`videoDiv z-[3] w-full h-screen absolute top-0 left-0 ${animateStyles.videoDiv}`}
           >
             <video
+              ref={videoRef}
               autoPlay
               loop
               muted
-              className="absolute w-full top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 overflow-hidden"
+              playsInline
+              className="heroVideo absolute inset-0 w-full h-full object-cover"
               src={`/3D-Shoes.mp4`}
             />
+            {/* Covers the video, and the play button phones draw on it, until
+                the video is really playing */}
+            {videoState !== "playing" && (
+              <img
+                className="absolute inset-0 w-full h-full object-cover"
+                src={
+                  videoState === "blocked"
+                    ? "/3D-Shoes.webp"
+                    : "/3D-Shoes-poster.jpg"
+                }
+                alt=""
+              />
+            )}
           </div>
           {/* Text Page */}
           <div className="marqueeContainer w-full h-screen relative overflow-hidden">
-            <div className="heading z-[4] absolute top-[10%] bg-[#64748bbf] rounded-md left-1/2 -translate-x-1/2 w-60 text-center">
+            <div className="heading z-[4] absolute top-[10%] bg-black/60 rounded-md left-1/2 -translate-x-1/2 w-72 px-4 py-3 text-center">
               <h1 className="text-xl font-regular">
-                Crafting a new paradigm of footwear, one that is
+                We build software, apps and tools that stay
               </h1>
             </div>
             <div className="marqueeSlidesDiv absolute scale-[0.3] top-[50%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%]">

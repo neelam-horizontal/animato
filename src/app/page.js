@@ -53,7 +53,7 @@ export default function Home() {
 
   return (
     <>
-      <body theme="black">
+      <main>
         <LandingPage />
         <Craft />
         <Vertical />
@@ -63,7 +63,7 @@ export default function Home() {
         <Capsules />
         <SubFooter />
         <Footer />
-      </body>
+      </main>
     </>
   );
 }
