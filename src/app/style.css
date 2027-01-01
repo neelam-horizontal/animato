@@ -72,3 +72,9 @@ body[theme="white"] {
 body[theme="white"] .section {
     color: black;
 }
+
+/* Hide the play button iOS draws over the video when it blocks autoplay */
+.heroVideo::-webkit-media-controls-start-playback-button {
+    display: none !important;
+    -webkit-appearance: none;
+}

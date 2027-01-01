@@ -1,12 +1,33 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import { gsap } from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import animateStyles from "../../Animation.module.css";
 
 function LandingPage() {
+  const videoRef = useRef(null);
+
+  // Phones only autoplay muted videos, so make sure it is muted and start it
+  // here as well, in case the autoPlay attribute alone was not enough.
+  useEffect(() => {
+    const video = videoRef.current;
+    video.muted = true;
+
+    // Low Power Mode and data savers can still refuse. Then the first touch
+    // anywhere on the page starts the video.
+    const gestures = ["touchend", "click"];
+    const removeListeners = () =>
+      gestures.forEach((name) => document.removeEventListener(name, play));
+    const play = () => video.play().then(removeListeners, () => {});
+
+    gestures.forEach((name) => document.addEventListener(name, play));
+    play();
+
+    return removeListeners;
+  }, []);
+
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
@@ -69,11 +90,12 @@ function LandingPage() {
             className={`videoDiv z-[3] w-full h-screen absolute top-0 left-0 ${animateStyles.videoDiv}`}
           >
             <video
+              ref={videoRef}
               autoPlay
               loop
               muted
               playsInline
-              className="absolute inset-0 w-full h-full object-cover"
+              className="heroVideo absolute inset-0 w-full h-full object-cover"
               src={`/3D-Shoes.mp4`}
             />
           </div>
